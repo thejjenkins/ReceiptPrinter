@@ -1,0 +1,18 @@
+[Unit]
+Description=ReceiptPrinter: Telegram messages to Slips
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=@USER@
+WorkingDirectory=@REPO@
+EnvironmentFile=@HOME@/.config/receiptprinter/receiptprinter.env
+ExecStart=@REPO@/.venv/bin/python -m receiptprinter run
+Restart=always
+RestartSec=10
+# Keep Pi-hole comfortable on the Zero's 512 MB.
+MemoryMax=150M
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

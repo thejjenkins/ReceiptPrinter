@@ -1,0 +1,32 @@
+[project]
+name = "receiptprinter"
+version = "0.1.0"
+description = "Message a Telegram bot; a Slip prints on the receipt printer at home."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "python-escpos[usb]>=3.1",
+    "emoji>=2.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.10"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["receiptprinter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+files = ["receiptprinter", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["escpos.*"]
+ignore_missing_imports = true
