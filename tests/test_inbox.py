@@ -271,3 +271,17 @@ def test_edits_are_ignored(world: World) -> None:
     }
     world.inbox.handle_update(edit, now=T0)
     assert world.printer.slips == []
+
+
+def test_warnings_name_the_current_problem_after_it_changes(world: World) -> None:
+    world.printer.current_problem = Problem.OUT_OF_PAPER
+    world.message(JAMES, text="one", at=T0)
+
+    world.printer.current_problem = Problem.COVER_OPEN  # paper reloaded, cover left open
+    world.inbox.tick(now=T0 + timedelta(minutes=5))
+    world.message(AMBER, text="two", at=T0 + timedelta(minutes=6))
+
+    assert world.replies.sent[-1] == (
+        AMBER,
+        "⚠️ Printer's cover is open — this will print once it's fixed.",
+    )

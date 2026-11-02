@@ -28,7 +28,9 @@ class Replies(Protocol):
 
 
 @dataclass
-class HeldMessage:
+class Message:
+    """An incoming message from a Sender, reduced to what a Slip needs."""
+
     text: str
     sender: str
     sent_at: datetime
@@ -48,9 +50,9 @@ class Inbox:
         self._senders = senders
         self._state_path = state_path
         self._tz = tz
-        self._held: list[HeldMessage] = []
+        self._held: list[Message] = []  # the Held Messages, in arrival order
         self._problem: Problem | None = None
-        self._warned: set[int] = set()
+        self._warned: set[int] = set()  # Sender IDs warned about the current Problem
         self._last_status_check = self._last_attempt = _NEVER
         self.next_offset: int | None = None
         self._load()
@@ -72,8 +74,11 @@ class Inbox:
             self._print_held(now)
         elif now - self._last_status_check >= STATUS_CHECK_EVERY:
             self._last_status_check = now
-            if self._printer.problem() is None:
+            problem = self._printer.problem()
+            if problem is None:
                 self._print_held(now)
+            else:
+                self._problem = problem  # it may have changed, e.g. paper in, cover open
         self._save()
 
     def _handle(self, update: dict[str, Any], now: datetime) -> None:
@@ -88,7 +93,7 @@ class Inbox:
         text = _printable_text(message)
         if text is None:
             return
-        incoming = HeldMessage(
+        incoming = Message(
             text, sender, datetime.fromtimestamp(message["date"], tz=timezone.utc)
         )
 
@@ -104,7 +109,7 @@ class Inbox:
             self._problem = problem
             self._last_status_check = self._last_attempt = now
         self._held.append(incoming)
-        self._warn(int(message["chat"]["id"]), self._problem)
+        self._warn(sender_id, int(message["chat"]["id"]), self._problem)
 
     def _print_held(self, now: datetime) -> None:
         self._last_attempt = now
@@ -120,14 +125,15 @@ class Inbox:
         self._problem = None
         self._warned.clear()
 
-    def _slip(self, message: HeldMessage, held: bool) -> list[Line]:
+    def _slip(self, message: Message, held: bool) -> list[Line]:
         local = message.sent_at.astimezone(self._tz)
         return make_slip(message.text, message.sender, local, held=held)
 
-    def _warn(self, chat_id: int, problem: Problem) -> None:
-        if chat_id in self._warned:
+    def _warn(self, sender_id: int, chat_id: int, problem: Problem) -> None:
+        """Each Sender hears about a Printer Problem once."""
+        if sender_id in self._warned:
             return
-        self._warned.add(chat_id)
+        self._warned.add(sender_id)
         try:
             self._replies.send(chat_id, f"⚠️ {problem.value} — this will print once it's fixed.")
         except Exception:
@@ -159,7 +165,7 @@ class Inbox:
         self._last_status_check = datetime.fromisoformat(state["last_status_check"])
         self._last_attempt = datetime.fromisoformat(state["last_attempt"])
         self._held = [
-            HeldMessage(m["text"], m["sender"], datetime.fromisoformat(m["sent_at"]))
+            Message(m["text"], m["sender"], datetime.fromisoformat(m["sent_at"]))
             for m in state["held"]
         ]
 
