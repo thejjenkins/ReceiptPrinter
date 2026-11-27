@@ -7,7 +7,7 @@ Wants=network-online.target
 User=@USER@
 WorkingDirectory=@REPO@
 EnvironmentFile=@HOME@/.config/receiptprinter/receiptprinter.env
-ExecStart=@REPO@/.venv/bin/python -m receiptprinter run
+ExecStart=@REPO@/.venv/bin/python @REPO@/receiptprinter.py
 Restart=always
 RestartSec=10
 # Keep Pi-hole comfortable on the Zero's 512 MB.

@@ -4,6 +4,4 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 # Runtime files — never commit
-senders.toml
-state.json
 *.env

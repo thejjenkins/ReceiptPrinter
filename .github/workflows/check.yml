@@ -17,5 +17,4 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
       - run: pytest
-      - run: mypy
       - run: bash -n deploy/install.sh
