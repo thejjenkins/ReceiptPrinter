@@ -13,7 +13,7 @@ if [[ ! -f "$CONF/receiptprinter.env" ]]; then
   cat >"$CONF/receiptprinter.env" <<END
 BOT_TOKEN=paste-token-from-BotFather-here
 PRINTER_IP=192.168.1.87
-SENDERS=583920471:James
+SENDERS=1234567890:James
 END
 fi
 chmod 600 "$CONF/receiptprinter.env"

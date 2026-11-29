@@ -5,11 +5,11 @@ A household messages thoughts to a Telegram bot while out; each one comes out of
 ## Language
 
 **Slip**:
-One printed piece of receipt paper for one message: a header line with the Header and when the Sender sent it, the Body, and a footer naming the Sender, ending in a cut.
+One printed piece of receipt paper for one message: the Header, the Body, and a footer naming the Sender and when they sent it, ending in a cut.
 _Avoid_: Task card, card, receipt, ticket
 
 **Header**:
-The short label (at most three words) a Sender puts before the first ": " in a message (e.g. "To-do", "Prayer"), printed at the top of the Slip. "NOTE" when the Sender gives none.
+The label a Sender puts in angle brackets at the start of a message (e.g. "<To-do>", "<Prayer>"), printed large at the top of the Slip as written, with no length limit. "NOTE" when the Sender gives none.
 _Avoid_: Category, tag, title, type
 
 **Body**:

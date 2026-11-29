@@ -3,14 +3,15 @@
 Text a Telegram bot from your phone; a **Slip** prints on the network receipt printer at home.
 
 ```
-To-do: buy milk          →   TO-DO                          Mon 2 Nov 2:37 PM
+<To-do> buy milk         →                       To-do
                              ------------------------------------------------
                              buy milk
                              ------------------------------------------------
-                                            texted from James
+                                                 James
+                                           Mon 2 Nov 2:37 PM
 ```
 
-- Text before the first `": "` becomes the **Header** (at most 3 words, 20 characters); otherwise `NOTE`.
+- Text in angle brackets at the start of the message (`<To-do>`) becomes the **Header**, printed large, centered and in the case you typed. There's no length limit: long Headers wrap across lines. With no brackets, or empty ones (`<>`), the Header is `NOTE`.
 - Only known **Senders** print. Others are ignored, and their Telegram ID is logged.
 - Emoji print as names: 📦 → `[package]`. Only text messages print; photos, stickers and the rest are ignored.
 - If printing fails (a **Print Failure**), the bot replies ⚠️ and the message is not retried. Resend it once the printer is fixed.
@@ -25,7 +26,7 @@ Vocabulary: [GLOSSARY.md](GLOSSARY.md). Why there's no cloud server: [ADR 0001](
    ```
    BOT_TOKEN=...
    PRINTER_IP=192.168.1.87
-   SENDERS=583920471:James,771230984:Amber
+   SENDERS=1234567890:Person1,9876543210:Person2
    ```
    To find an ID, message the bot and look for `Ignored <id>` in `journalctl -u receiptprinter`.
 4. `sudo systemctl start receiptprinter`

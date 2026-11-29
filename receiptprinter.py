@@ -1,6 +1,6 @@
 """Text a Telegram bot; a Slip prints on the network receipt printer.
 
-Env: BOT_TOKEN, PRINTER_IP, SENDERS=583920471:James,771230984:Amber
+Env: BOT_TOKEN, PRINTER_IP, SENDERS=1234567890:James
 """
 
 import logging
@@ -16,11 +16,10 @@ import requests
 from escpos.printer import Network
 
 WIDTH = 48  # Font A columns on 80mm paper
-HEADER = re.compile(r"^([^\n]+?):\s+(.+)$", re.S)
+HEADER = re.compile(r"^\s*<([^>]*)>\s*(.*)$", re.S) # Anything in angle brackets at the start of the message is treated as a header, e.g. "<Header> Body"
 ASCII = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", "…": "...", " ": " "})
 
 log = logging.getLogger("receiptprinter")
-
 
 def slip(text: str, sender: str, sent_at: datetime) -> list[str]:
     """The lines of one Slip: Header + time, rule, Body, rule, Sender."""
@@ -28,8 +27,9 @@ def slip(text: str, sender: str, sent_at: datetime) -> list[str]:
     text = text.translate(ASCII)
     header, body = "NOTE", text
     m = HEADER.match(text)
-    if m and len(m[1].strip()) <= 20 and len(m[1].split()) <= 3:
-        header, body = m[1].strip().upper(), m[2]
+    if m:
+        header, body = m[1].strip() or "NOTE", m[2]
+    header = "\n".join(textwrap.wrap(header, WIDTH // 2))  # double width: 24 cols per line
     when = f"{sent_at:%a} {sent_at.day} {sent_at:%b} {sent_at.hour % 12 or 12}:{sent_at:%M} {sent_at:%p}"
     wrapped = [
         line
@@ -53,7 +53,6 @@ def print_slip(ip: str, lines: list[str]) -> None:
         p.cut()
     finally:
         p.close()
-
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
