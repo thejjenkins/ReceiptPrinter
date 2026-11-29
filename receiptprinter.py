@@ -37,20 +37,19 @@ def slip(text: str, sender: str, sent_at: datetime) -> list[str]:
         for line in textwrap.wrap(para, WIDTH, break_on_hyphens=False) or [""]
     ]
     rule = "-" * WIDTH
-    return [header + " " + when.rjust(WIDTH - len(header) - 1), rule, *wrapped, rule, f"texted from {sender}"]
-
+    return [header, rule, *wrapped, rule, f"{sender}", when]
 
 def print_slip(ip: str, lines: list[str]) -> None:
-    p = Network(ip, timeout=10)
+    p = Network(ip)
     try:
-        p.set(bold=True)
+        p.set(align = "center", bold=True, double_width=True, double_height=True)
         p.textln(lines[0])
-        p.set(bold=False)
-        for line in lines[1:-1]:
+        p.set(align = "left", bold=False, normal_textsize = True)
+        for line in lines[1:-2]:
             p.textln(line)
         p.set(align="center")
+        p.textln(lines[-2])
         p.textln(lines[-1])
-        p.set(align="left")
         p.cut()
     finally:
         p.close()
