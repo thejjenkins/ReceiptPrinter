@@ -21,7 +21,7 @@ Vocabulary: [GLOSSARY.md](GLOSSARY.md). Why there's no cloud server: [ADR 0001](
 ## Setup on the Pi
 
 1. Make a bot with **@BotFather** (`/newbot`) and copy the token.
-2. `git clone <repo> && cd ReceiptPrinter && ./deploy/install.sh`
+2. `git clone <repo> && cd ReceiptPrinter && chmod +x ./deploy/install.sh && sudo ./deploy/install.sh`
 3. Fill in `~/.config/receiptprinter/receiptprinter.env`:
    ```
    BOT_TOKEN=...
