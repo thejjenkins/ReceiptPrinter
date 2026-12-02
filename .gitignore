@@ -5,3 +5,5 @@ __pycache__/
 .mypy_cache/
 # Runtime files — never commit
 *.env
+available_bibles.txt
+.gitignore
