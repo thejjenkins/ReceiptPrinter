@@ -1,0 +1,11 @@
+[Unit]
+Description=ReceiptPrinter: print the Verse of the Day
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=@USER@
+WorkingDirectory=@REPO@
+EnvironmentFile=@HOME@/.config/receiptprinter/receiptprinter.env
+ExecStart=@REPO@/.venv/bin/python @REPO@/receiptprinter.py votd

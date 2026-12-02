@@ -1,0 +1,10 @@
+[Unit]
+Description=Print the Verse of the Day at 8 AM
+
+[Timer]
+OnCalendar=*-*-* 08:00:00
+# If the Pi was off at 8 AM, print once when it boots.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
