@@ -14,12 +14,15 @@ if [[ ! -f "$CONF/receiptprinter.env" ]]; then
 BOT_TOKEN=paste-token-from-BotFather-here
 PRINTER_IP=192.168.1.87
 SENDERS=1234567890:James
+BIBLE_TOKEN=paste-bible-token-from-YouVersion-here
 END
 fi
 chmod 600 "$CONF/receiptprinter.env"
 
 sed -e "s|@USER@|$USER|g" -e "s|@REPO@|$REPO|g" -e "s|@HOME@|$HOME|g" \
   "$REPO/deploy/receiptprinter.service" | sudo tee /etc/systemd/system/receiptprinter.service >/dev/null
+sed -e "s|@USER@|$USER|g" -e "s|@REPO@|$REPO|g" -e "s|@HOME@|$HOME|g" \n  "$REPO/deploy/votd.service" | sudo tee /etc/systemd/system/votd.service >/dev/null
+sudo cp "$REPO/deploy/votd.timer" /etc/systemd/system/votd.timer
 sudo systemctl daemon-reload
-sudo systemctl enable receiptprinter
-echo "Edit $CONF/receiptprinter.env, then: sudo systemctl start receiptprinter"
+sudo systemctl enable receiptprinter votd.timer
+echo "Edit $CONF/receiptprinter.env, then: sudo systemctl start receiptprinter votd.timer"
