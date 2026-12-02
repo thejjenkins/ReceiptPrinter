@@ -5,11 +5,5 @@ description = "Text a Telegram bot; a Slip prints on the network receipt printer
 requires-python = ">=3.11"
 dependencies = ["python-escpos>=3.1", "requests>=2.28", "emoji>=2.10"]
 
-[project.optional-dependencies]
-dev = ["pytest>=8"]
-
 [tool.setuptools]
 py-modules = ["receiptprinter"]
-
-[tool.pytest.ini_options]
-pythonpath = ["."]
