@@ -21,7 +21,8 @@ chmod 600 "$CONF/receiptprinter.env"
 
 sed -e "s|@USER@|$USER|g" -e "s|@REPO@|$REPO|g" -e "s|@HOME@|$HOME|g" \
   "$REPO/deploy/receiptprinter.service" | sudo tee /etc/systemd/system/receiptprinter.service >/dev/null
-sed -e "s|@USER@|$USER|g" -e "s|@REPO@|$REPO|g" -e "s|@HOME@|$HOME|g" \n  "$REPO/deploy/votd.service" | sudo tee /etc/systemd/system/votd.service >/dev/null
+sed -e "s|@USER@|$USER|g" -e "s|@REPO@|$REPO|g" -e "s|@HOME@|$HOME|g" \
+  "$REPO/deploy/votd.service" | sudo tee /etc/systemd/system/votd.service >/dev/null
 sudo cp "$REPO/deploy/votd.timer" /etc/systemd/system/votd.timer
 sudo systemctl daemon-reload
 sudo systemctl enable receiptprinter votd.timer
